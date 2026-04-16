@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Selecionar Período</h2>
+
+<div mat-dialog-content class="modal-content">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Data inicial</mat-label>
+    <input matInput [matDatepicker]="pickerInicio" [(ngModel)]="dataInicio" />
+    <mat-datepicker-toggle
+      matSuffix
+      [for]="pickerInicio"
+    ></mat-datepicker-toggle>
+    <mat-datepicker #pickerInicio></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Data final</mat-label>
+
+    <input matInput [matDatepicker]="pickerFim" [(ngModel)]="dataFim" />
+
+    <mat-datepicker-toggle matSuffix [for]="pickerFim"></mat-datepicker-toggle>
+    <mat-datepicker #pickerFim></mat-datepicker>
+
+    <mat-hint class="mat-mdc-form-field-error" *ngIf="periodoInvalido">
+      A data final não pode ser menor que a inicial.
+    </mat-hint>
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" (click)="cancelar()">Cancelar</button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="periodoInvalido"
+    (click)="confirmar()"
+  >
+    Confirmar
+  </button>
+</div>
