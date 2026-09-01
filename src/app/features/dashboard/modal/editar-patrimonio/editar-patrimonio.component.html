@@ -1,0 +1,63 @@
+<h2 mat-dialog-title>Editar patrimônio</h2>
+
+<div mat-dialog-content class="modal-content">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nome</mat-label>
+    <input matInput [(ngModel)]="name" maxlength="120" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Descrição</mat-label>
+    <textarea matInput rows="2" [(ngModel)]="description"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Valor (R$)</mat-label>
+    <input
+      matInput
+      type="number"
+      min="0"
+      step="0.01"
+      [(ngModel)]="price"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Data</mat-label>
+    <input matInput [matDatepicker]="pickerData" [(ngModel)]="data" />
+    <mat-datepicker-toggle matSuffix [for]="pickerData"></mat-datepicker-toggle>
+    <mat-datepicker #pickerData></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Categoria</mat-label>
+    <mat-select [(ngModel)]="categoryId">
+      <mat-option
+        *ngFor="let categoria of categoriasFiltradas"
+        [value]="categoria.id"
+      >
+        {{ categoria.name }}
+      </mat-option>
+    </mat-select>
+    <mat-hint *ngIf="categoriasFiltradas.length === 0">
+      Nenhuma categoria de patrimônio cadastrada.
+    </mat-hint>
+  </mat-form-field>
+
+  <p class="erro" *ngIf="erro">{{ erro }}</p>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" type="button" (click)="cancelar()">
+    Cancelar
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    [disabled]="formInvalido || salvando"
+    (click)="salvar()"
+  >
+    {{ salvando ? 'Salvando...' : 'Salvar' }}
+  </button>
+</div>

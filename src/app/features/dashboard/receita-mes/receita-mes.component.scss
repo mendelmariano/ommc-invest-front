@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.receita-mes-card {
+  height: 100%;
+  margin-top: 0;
+}
+
+.receita-mes-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+
+.receita-mes-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.receita-mes-close {
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.receita-mes-body {
+  padding-top: 8px;
+  min-height: 48px;
+}
+
+.acoes-cell {
+  white-space: nowrap;
+  text-align: right;
+}

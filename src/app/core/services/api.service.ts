@@ -36,4 +36,8 @@ export class ApiService {
   delete<T>(path: string): Observable<T> {
     return this.http.delete<T>(this.buildUrl(path));
   }
+
+  patch<T>(path: string, body: unknown): Observable<T> {
+    return this.http.patch<T>(this.buildUrl(path), body);
+  }
 }

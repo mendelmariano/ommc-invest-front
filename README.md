@@ -53,22 +53,33 @@ A aplicação estará disponível em `http://localhost:4207`
 
 ## Estrutura do projeto
 
+Alinhada ao contexto do produto (`features`, `core`, `shared`, `layout`).
+
 ```
 src/
 ├── app/
-│   ├── auth/                 # Módulo de autenticação
-│   │   ├── components/       # Componentes de login/signup
-│   │   ├── services/         # AuthService
-│   │   └── store/            # NgRx store para auth
-│   ├── core/                 # Serviços core e interceptors
-│   │   ├── interceptors/     # HTTP interceptors
-│   │   ├── models/           # Interfaces TypeScript
-│   │   └── services/         # Serviços da API
-│   ├── dashboard/            # Módulo do dashboard
-│   ├── shared/               # Componentes compartilhados
+│   ├── core/                 # Singletons, interceptors, modelos
+│   │   ├── guards/
+│   │   ├── interceptors/
+│   │   ├── models/
+│   │   └── services/
+│   ├── shared/               # Módulo e recursos reutilizáveis
+│   │   ├── components/
+│   │   ├── pipes/
+│   │   ├── directives/
+│   │   └── utils/
+│   ├── features/             # Módulos por domínio (lazy load)
+│   │   ├── auth/
+│   │   ├── dashboard/
+│   │   ├── receitas/
+│   │   ├── gastos/
+│   │   ├── patrimonio/
+│   │   └── configuracoes/
+│   ├── layout/               # Shell (navbar, sidebar, footer)
+│   ├── store/                # NgRx global
 │   └── ...
-├── environments/             # Configurações de ambiente
-└── styles.scss               # Estilos globais
+├── environments/
+└── styles.scss
 ```
 
 ## Tecnologias utilizadas

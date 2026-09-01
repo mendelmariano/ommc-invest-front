@@ -18,25 +18,52 @@ export interface CategoryDTO {
   updatedAt: string;
 }
 
+/** ID do tipo "Receita" no cadastro do backend (ajuste se necessário). */
+export const MOVEMENT_TYPE_RECEITA_ID = 1;
+
+/** ID do tipo "Despesa" no cadastro do backend (ajuste se necessário). */
+export const MOVEMENT_TYPE_DESPESA_ID = 2;
+
+/** ID do tipo "Patrimônio" nas categorias (ajuste se necessário). */
+export const PATRIMONY_TYPE_ID = 4;
+
+/** Patrimônio ativo no cadastro. */
+export const PATRIMONY_STATUS_ATIVO = 1;
+
+/** Patrimônio resgatado. */
+export const PATRIMONY_STATUS_RESGATADO = 2;
+
 export interface MovementDTO {
   id: string;
-  userId: string;
-  categoryId: number;
+  name: string;
+  description?: string;
+  data: string;
   typeId: number;
-  description: string;
-  amount: number;
-  date: string;
+  price: number;
+  categoryId: number;
+  userId: string;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface PatrimonyDTO {
   id: number;
-  userId: string;
   name: string;
-  value: number;
+  description?: string;
+  typeId: number;
+  price: number;
+  data: string;
+  categoryId: number;
+  userId: string;
+  status: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface MonthlyPatrimonyTotalDTO {
+  year: number;
+  month: number;
+  total: number;
 }
 
 export interface ProfileDTO {

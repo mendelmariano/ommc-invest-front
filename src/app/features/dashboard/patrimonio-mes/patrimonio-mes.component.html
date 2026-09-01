@@ -1,0 +1,95 @@
+<mat-card class="patrimonio-mes-card">
+  <div class="patrimonio-mes-toolbar">
+    <mat-card-title class="patrimonio-mes-title">Patrimônio</mat-card-title>
+    <div class="patrimonio-mes-actions">
+      <button
+        mat-stroked-button
+        color="primary"
+        type="button"
+        aria-label="Adicionar patrimônio"
+        (click)="adicionar()"
+      >
+        <mat-icon>add</mat-icon>
+        Adicionar
+      </button>
+      <button
+        mat-icon-button
+        type="button"
+        class="patrimonio-mes-close"
+        aria-label="Fechar"
+        (click)="fechar()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-card-content class="patrimonio-mes-body">
+    <div *ngIf="patrimonios$ | async as patrimonios">
+      <table mat-table [dataSource]="patrimonios" class="mat-elevation-z2">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Nome</th>
+          <td mat-cell *matCellDef="let row">{{ row?.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>Valor</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row?.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span
+              class="status-badge"
+              [class.status-badge--resgatado]="row?.status === statusResgatado"
+            >
+              {{ labelStatus(row?.status) }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let row" class="acoes-cell">
+            <button
+            mat-icon-button
+            type="button"
+            aria-label="Atualizar patrimônio"
+            (click)="atualizar(row)"
+          >
+            <mat-icon>update</mat-icon>
+          </button>
+            <button
+              mat-icon-button
+              type="button"
+              aria-label="Editar patrimônio"
+              (click)="editar(row)"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              type="button"
+              color="accent"
+              aria-label="Resgatar patrimônio"
+              [disabled]="row?.status === statusResgatado"
+              (click)="resgatar(row)"
+            >
+              <mat-icon>savings</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          [class.linha-resgatada]="row?.status === statusResgatado"
+        ></tr>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

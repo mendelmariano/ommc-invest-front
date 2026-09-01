@@ -1,0 +1,79 @@
+<mat-card class="despesa-mes-card">
+  <div class="despesa-mes-toolbar">
+    <mat-card-title class="despesa-mes-title">Despesas do mês</mat-card-title>
+    <button
+      mat-icon-button
+      type="button"
+      class="despesa-mes-close"
+      aria-label="Fechar"
+      (click)="fechar()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-card-content class="despesa-mes-body">
+    <!-- Conteúdo: ex. `dateRange$ | async` para filtrar despesas pelo intervalo do store -->
+    <div *ngIf="despesas$ | async as despesas">
+
+      <table mat-table [dataSource]="despesas" class="mat-elevation-z2">
+
+        <!-- Nome -->
+        <ng-container matColumnDef="name">
+
+          <th mat-header-cell *matHeaderCellDef>
+            Nome
+          </th>
+
+          <td mat-cell *matCellDef="let row">
+            {{ row?.name }}
+          </td>
+
+        </ng-container>
+
+        <!-- Valor -->
+        <ng-container matColumnDef="price">
+
+          <th mat-header-cell *matHeaderCellDef>
+            Valor
+          </th>
+
+          <td mat-cell *matCellDef="let row">
+            {{ row?.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let row" class="acoes-cell">
+            <button
+              mat-icon-button
+              type="button"
+              aria-label="Editar despesa"
+              (click)="editar(row)"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              type="button"
+              color="warn"
+              aria-label="Excluir despesa"
+              (click)="excluir(row)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      </table>
+
+    </div>
+
+  </mat-card-content>
+</mat-card>

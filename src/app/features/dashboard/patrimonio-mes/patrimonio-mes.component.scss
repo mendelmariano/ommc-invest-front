@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.patrimonio-mes-card {
+  height: 100%;
+  margin-top: 0;
+}
+
+.patrimonio-mes-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+
+.patrimonio-mes-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.patrimonio-mes-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.patrimonio-mes-close {
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.patrimonio-mes-body {
+  padding-top: 8px;
+  min-height: 48px;
+}
+
+.acoes-cell {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge--resgatado {
+  background: #eeeeee;
+  color: #616161;
+}
+
+.linha-resgatada {
+  opacity: 0.75;
+}

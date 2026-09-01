@@ -1,0 +1,16 @@
+.modal-content {
+  padding-top: 20px;
+  padding-bottom: 10px;
+  min-width: 400px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.erro {
+  color: #c62828;
+  margin: 0 0 8px;
+  font-size: 14px;
+}

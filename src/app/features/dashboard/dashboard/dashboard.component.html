@@ -1,0 +1,203 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1 class="app-title">Ommc Invest</h1>
+      <div class="user-info">
+        <span class="welcome-text">Olá, {{ userName }}!</span>
+        <button class="btn-logout" (click)="logout()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="welcome-section">
+      <h2>Bem-vindo ao seu painel financeiro</h2>
+      <p>Gerencie suas finanças pessoais de forma inteligente e organizada.</p>
+      <ng-container *ngIf="rangeData$ | async as range">
+        <p class="periodo-selecionado" *ngIf="range.start && range.end">
+          Período selecionado:
+          {{ range.start | date:'dd/MM/yyyy':'':'pt-BR' }}
+          a
+          {{ range.end | date:'dd/MM/yyyy':'':'pt-BR' }}
+        </p>
+      </ng-container>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-content">
+          <h3>Saldo Total</h3>
+          <p class="stat-value">{{ saldoTotal$ | async | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--interactive" (click)="abrirCardPatrimonio()">🏦</div>
+        <div class="stat-content">
+          <h3>Patrimônio</h3>
+          <p class="stat-value">{{ patrimonioTotal$ | async | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--interactive" (click)="abrirCardReceitas()">📈</div>
+        <div class="stat-content">
+          <h3>Receitas</h3>
+          <p class="stat-value">{{ receitaTotal$ | async | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--interactive" (click)="abrirCardDespesas()">📉</div>
+        <div class="stat-content">
+          <h3>Despesas</h3>
+          <p class="stat-value">{{ despesaTotal$ | async | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-content">
+          <h3>Posição Financeira no Período</h3>
+          <p class="stat-value">{{ saldoTotal$ | async | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+          <p class="stat-value-description">(Receitas - Despesas)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <section class="chart-card chart-card--compare" aria-label="Comparativo de receitas e despesas">
+        <div class="chart-card__header">
+          <div>
+            <h3>Receitas x Despesas</h3>
+            <p class="chart-card__subtitle">Comparativo do período selecionado</p>
+          </div>
+          <div class="chart-legend">
+            <span class="chart-legend__item chart-legend__item--income">Receitas</span>
+            <span class="chart-legend__item chart-legend__item--expense">Despesas</span>
+          </div>
+        </div>
+        <div class="chart-card__canvas">
+          <canvas
+            baseChart
+            [data]="receitasDespesasChartData"
+            [options]="receitasDespesasChartOptions"
+            [type]="receitasDespesasChartType"
+          ></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card chart-card--patrimony" aria-label="Evolução do patrimônio por mês">
+        <div class="chart-card__header">
+          <div>
+            <h3>Patrimônio por mês</h3>
+            <p class="chart-card__subtitle">Histórico recente do patrimônio</p>
+          </div>
+          <div class="chart-legend">
+            <span class="chart-legend__item chart-legend__item--patrimony">Evolução</span>
+          </div>
+        </div>
+        <div class="chart-card__canvas">
+          <canvas
+            baseChart
+            [data]="patrimonioMensalChartData"
+            [options]="patrimonioMensalChartOptions"
+            [type]="patrimonioMensalChartType"
+          ></canvas>
+        </div>
+      </section>
+
+      <section class="chart-card chart-card--compare" aria-label="Despesas por categoria">
+        <div class="chart-card__header">
+          <div>
+            <h3>Despesas por categoria</h3>
+            <p class="chart-card__subtitle">
+              Total gasto em cada categoria
+            </p>
+          </div>
+        </div>
+        <div class="chart-card__canvas">
+          <canvas
+          baseChart
+          [data]="despesasPorCategoriaChartData"
+          [options]="despesasPorCategoriaChartOptions"
+          [type]="despesasPorCategoriaChartType">
+        </canvas>
+        </div>
+      </section>
+
+      <section class="chart-card chart-card--compare" aria-label="Despesas por categoria">
+        <div class="chart-card__header">
+          <div>
+            <h3>Receitas por categoria</h3>
+            <p class="chart-card__subtitle">
+              Total receita em cada categoria
+            </p>
+          </div>
+        </div>
+        <div class="chart-card__canvas">
+          <canvas
+          baseChart
+          [data]="receitasPorCategoriaChartData"
+          [options]="receitasPorCategoriaChartOptions"
+          [type]="receitasPorCategoriaChartType">
+        </canvas>
+        </div>
+      </section>
+    </div>
+
+    <div
+      class="finance-cards"
+      [class.finance-cards--split]="
+        (mostrarCardReceitaMes && mostrarCardDespesaMes) ||
+        (mostrarCardReceitaMes && mostrarCardPatrimonioMes) ||
+        (mostrarCardDespesaMes && mostrarCardPatrimonioMes)
+      "
+      *ngIf="mostrarCardReceitaMes || mostrarCardDespesaMes || mostrarCardPatrimonioMes"
+    >
+      <app-receita-mes
+        *ngIf="mostrarCardReceitaMes"
+        (closed)="mostrarCardReceitaMes = false"
+      ></app-receita-mes>
+      <app-despesa-mes
+        *ngIf="mostrarCardDespesaMes"
+        (closed)="mostrarCardDespesaMes = false"
+      ></app-despesa-mes>
+      <app-patrimonio-mes
+        *ngIf="mostrarCardPatrimonioMes"
+        (closed)="mostrarCardPatrimonioMes = false"
+      ></app-patrimonio-mes>
+    </div>
+
+    <div class="quick-actions">
+      <h3>Ações Rápidas</h3>
+      <div class="actions-grid">
+        <button class="action-btn" type="button" (click)="abrirModalNovaMovimentacao()">
+          <span class="action-icon">➕</span>
+          <span>Nova Movimentação</span>
+        </button>
+        <button class="action-btn" type="button" (click)="abrirModalAdicionarPatrimonio()">
+          <span class="action-icon">🏦</span>
+          <span>Adicionar Patrimônio</span>
+        </button>
+        <button class="action-btn" type="button" (click)="abrirModalIntervalo()">
+          <span class="action-icon">⚙️</span>
+          <span>Alterar Período</span>
+        </button>
+        <button class="action-btn">
+          <span class="action-icon">📊</span>
+          <span>Ver Relatórios</span>
+        </button>
+        <button class="action-btn">
+          <span class="action-icon">🎯</span>
+          <span>Definir Meta</span>
+        </button>
+        <button class="action-btn">
+          <span class="action-icon">⚙️</span>
+          <span>Configurações</span>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>

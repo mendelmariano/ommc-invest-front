@@ -1,0 +1,43 @@
+---
+description: Boas práticas Angular — módulos, serviços, templates e alinhamento com a estrutura do projeto
+globs: src/**/*.ts,src/**/*.html
+alwaysApply: false
+---
+
+# Angular — padrões de projeto
+
+## Organização
+
+- **Feature modules** em `src/app/features/` (`auth`, `dashboard`, `receitas`, …): rotas, componentes e serviços da funcionalidade; evite importar módulos de feature uns nos outros sem necessidade.
+- **`CoreModule`**: serviços singleton, interceptors e providers globais; importe **apenas** no `AppModule`, não em feature modules.
+- **`SharedModule`**: componentes, diretivas e pipes reutilizáveis; exporte o que outros módulos precisam; não declare serviços de estado de negócio aqui.
+- **DTOs / modelos de API**: centralizar em `src/app/core/models/` (ex.: `api.models.ts`) em vez de duplicar tipos inline.
+
+## Componentes e templates
+
+- Preferir **`ChangeDetectionStrategy.OnPush`** em componentes de lista ou que recebem dados imutáveis; garantir referências novas nos inputs ou uso de async pipe.
+- **Lógica pesada** fora do template: métodos do componente, pipes puros ou selectors (NgRx), evitando chamadas custosas diretamente no HTML.
+- **Subscriptions**: preferir **`async` pipe** no template; em classes, `takeUntilDestroyed()` (Angular 16+) ou padrão equivalente documentado no projeto — evitar subscribe “solto” sem teardown.
+- **Nomes e seletores**: respeitar o prefixo do projeto (`app` no `angular.json`).
+
+## Serviços e HTTP
+
+- Chamadas HTTP via **`ApiService`** (ou serviços que o encapsulam) com **tipagem genérica** nas respostas (`get<T>`, `post<T>`), alinhado às regras TypeScript do projeto.
+- Interceptors no **`CoreModule`**; não duplicar lógica de token/headers em cada serviço.
+
+## Estado (NgRx)
+
+- Ações, reducers, effects e selectors **colocados em `src/app/store/`** (ou pasta de store do feature, se existir), com nomes consistentes; effects apenas para efeitos colaterais (API, storage), não para derivar estado que cabe no reducer/selector.
+
+## Testes e qualidade
+
+- Novos componentes com lógica relevante: incluir **`.spec.ts`** cobrindo comportamento principal ou inputs críticos.
+- Respeitar **strict template / DI** do `tsconfig`: corrigir tipos em bindings e injeções em vez de usar `any`.
+
+```typescript
+// ❌ Serviço de API só no SharedModule + import em todo lugar
+// ✅ Serviços singleton no Core ou providedIn: 'root' quando fizer sentido
+
+// ❌ Lógica complexa no template
+// ✅ Método legível ou selector + async pipe
+```

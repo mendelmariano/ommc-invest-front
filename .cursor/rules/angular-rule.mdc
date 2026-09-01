@@ -1,0 +1,45 @@
+---
+description: Angular and TypeScript best practices for scalable frontend development
+alwaysApply: true
+---
+
+# Angular Rule
+
+## Core principles
+- Provide clear, precise Angular and TypeScript implementations.
+- Prefer immutability and pure functions when possible.
+- Favor component composition and modular, reusable design.
+- Use meaningful names such as `isActive`, `hasPermission`, and `canEdit`.
+- Keep file names in kebab-case.
+
+## TypeScript and Angular standards
+- Define data structures with interfaces and strict types.
+- Avoid `any`; use explicit typing, unions, and generics.
+- Use single quotes, 2-space indentation, `const` by default, and no trailing whitespace.
+- Use optional chaining, nullish coalescing, and template strings when appropriate.
+- Prefer standalone components when it fits the feature.
+- Use Angular DI with `inject()` where it improves clarity and reduces boilerplate.
+- Use signals for local reactive state when beneficial.
+
+## Angular architecture
+- Follow naming patterns: `*.component.ts`, `*.service.ts`, `*.module.ts`, `*.directive.ts`, `*.pipe.ts`, `*.spec.ts`.
+- Keep import order: Angular core/common, RxJS, other Angular, app core, shared, environment, relative.
+- Use async pipe in templates and avoid manual subscriptions unless necessary.
+- Use `trackBy` in repeated lists and pure pipes for expensive transformations.
+- Prefer Angular templating over direct DOM manipulation.
+- Apply lazy loading for feature modules where relevant.
+
+## Performance, accessibility, and security
+- Optimize Web Vitals (LCP, INP, CLS) and defer non-critical rendering when useful.
+- Use `NgOptimizedImage` for image loading.
+- Ensure semantic HTML and required ARIA labels.
+- Prevent XSS: avoid unsafe `innerHTML`; sanitize dynamic content with Angular tools.
+
+## Error handling and testing
+- Implement explicit error handling in services/components.
+- Prefer custom error types or factories for domain failures.
+- Use Angular form validation and custom validators where needed.
+- Follow Arrange-Act-Assert in tests.
+
+## Reference
+- Prefer Angular official documentation for Components, Services, Modules, Signals, and performance guidance.
