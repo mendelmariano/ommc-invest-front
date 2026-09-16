@@ -1,1 +1,8 @@
-node_modules
+node_modules/
+
+# Angular build artifacts
+dist/
+.angular/
+coverage/
+out-tsc/
+*.tsbuildinfo

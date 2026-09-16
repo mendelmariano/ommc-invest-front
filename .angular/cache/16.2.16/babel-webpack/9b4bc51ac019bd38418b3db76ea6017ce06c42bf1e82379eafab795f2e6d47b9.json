@@ -1,1 +1,0 @@
-{"ast":null,"code":"/** ID do tipo \"Receita\" no cadastro do backend (ajuste se necessário). */\nexport const MOVEMENT_TYPE_RECEITA_ID = 1;\n/** ID do tipo \"Despesa\" no cadastro do backend (ajuste se necessário). */\nexport const MOVEMENT_TYPE_DESPESA_ID = 2;","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

@@ -1,1 +1,0 @@
-{"ast":null,"code":"export const environment = {\n  production: false,\n  apiBaseUrl: 'http://localhost:8085',\n  googleClientId: 'YOUR_GOOGLE_CLIENT_ID'\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}
