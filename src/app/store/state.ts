@@ -1,4 +1,11 @@
-import { CategoryDTO, MonthlyPatrimonyTotalDTO, MovementDTO, Page, PatrimonyDTO } from "../core/models/api.models";
+import {
+  CategoryDTO,
+  MonthlyPatrimonyTotalDTO,
+  MovementDTO,
+  Page,
+  PatrimonyDTO,
+  ReceitaMensalDTO,
+} from '../core/models/api.models';
 
 // Define the application state interface
 export interface AppState {
@@ -20,7 +27,12 @@ export interface AppState {
     patrimonios: PatrimonyDTO[];
     patrimoniosPorMes: MonthlyPatrimonyTotalDTO[];
     patrimonioTotalPorMes: number;
-    historicoPatrimonio: { patrimonios: PatrimonyDTO[], mesReferencia: number }[];
+    historicoPatrimonio: {
+      patrimonios: PatrimonyDTO[];
+      mesReferencia: number;
+    }[];
     categorias: CategoryDTO[];
+    mediaAnualDeReceitas: number;
+    receitasMensais: ReceitaMensalDTO[];
   };
 }

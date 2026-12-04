@@ -1,14 +1,13 @@
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { ApiService } from './api.service';
-import { MovementDTO, Page } from '../models/api.models';
+import { MovementDTO, Page, ReceitaMensalDTO } from '../models/api.models';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MovementService {
-
-  constructor(private apiService: ApiService) { }
+  constructor(private apiService: ApiService) {}
 
   getMovements(page = 0, size = 10): Observable<Page<MovementDTO>> {
     return this.apiService.get<Page<MovementDTO>>('/movements', { page, size });
@@ -38,42 +37,74 @@ export class MovementService {
     page = 0,
     size = 10,
     start?: string,
-    end?: string
+    end?: string,
   ): Observable<Page<MovementDTO>> {
-    return this.apiService.get<Page<MovementDTO>>('/movements/receitasPaginated', {
-      page,
-      size,
-      start,
-      end,
-    });
+    return this.apiService.get<Page<MovementDTO>>(
+      '/movements/receitasPaginated',
+      {
+        page,
+        size,
+        start,
+        end,
+      },
+    );
   }
 
   getDespesas(
     page = 0,
     size = 10,
     start?: string,
-    end?: string
+    end?: string,
   ): Observable<Page<MovementDTO>> {
-    return this.apiService.get<Page<MovementDTO>>('/movements/despesasPaginated', {
-      page,
-      size,
-      start,
-      end,
-    });
+    return this.apiService.get<Page<MovementDTO>>(
+      '/movements/despesasPaginated',
+      {
+        page,
+        size,
+        start,
+        end,
+      },
+    );
   }
 
   /** Atalho para o dashboard: período em Date, retorna só o conteúdo da página. */
-  getReceitasMes(start: Date, end: Date, page = 0, size = 100): Observable<MovementDTO[]> {
+  getReceitasMes(
+    start: Date,
+    end: Date,
+    page = 0,
+    size = 100,
+  ): Observable<MovementDTO[]> {
     return this.getReceitas(page, size, toApiDate(start), toApiDate(end)).pipe(
-      map((response) => response.content)
+      map((response) => response.content),
     );
   }
 
   getDespesasMes(
-    start: Date, end: Date, page = 0, size = 100
+    start: Date,
+    end: Date,
+    page = 0,
+    size = 100,
   ): Observable<MovementDTO[]> {
     return this.getDespesas(page, size, toApiDate(start), toApiDate(end)).pipe(
-      map((response) => response.content)
+      map((response) => response.content),
+    );
+  }
+
+  getMediaReceitasAnuais(year: number): Observable<number> {
+    return this.apiService.get<number>(
+      `/movements/media-receitas-anuais/${year}`,
+    );
+  }
+
+  getMediaDespesasAnuais(year: number): Observable<number> {
+    return this.apiService.get<number>(
+      `/movements/media-despesas-anuais/${year}`,
+    );
+  }
+
+  getReceitasMensais(year: number): Observable<ReceitaMensalDTO[]> {
+    return this.apiService.get<ReceitaMensalDTO[]>(
+      `/movements/receitas-mensais/${year}`,
     );
   }
 }

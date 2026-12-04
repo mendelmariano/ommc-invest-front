@@ -1,0 +1,28 @@
+<section
+  class="chart-card"
+  [class.chart-card--compare]="variant === 'compare'"
+  [class.chart-card--patrimony]="variant === 'patrimony'"
+  [class.chart-card--income]="variant === 'income'"
+  [attr.aria-label]="ariaLabel"
+>
+  <div class="chart-card__header">
+    <div>
+      <h3>{{ title }}</h3>
+      <p class="chart-card__subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="chart-legend" *ngIf="legends.length">
+      <span
+        class="chart-legend__item"
+        *ngFor="let legend of legends"
+        [class.chart-legend__item--income]="legend.variant === 'income'"
+        [class.chart-legend__item--expense]="legend.variant === 'expense'"
+        [class.chart-legend__item--patrimony]="legend.variant === 'patrimony'"
+      >
+        {{ legend.label }}
+      </span>
+    </div>
+  </div>
+  <div class="chart-card__canvas">
+    <canvas baseChart [data]="data" [options]="options" [type]="type"></canvas>
+  </div>
+</section>

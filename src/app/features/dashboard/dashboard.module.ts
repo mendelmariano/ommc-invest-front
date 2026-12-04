@@ -12,6 +12,8 @@ import { PatrimonioMesComponent } from './patrimonio-mes/patrimonio-mes.componen
 import { EditarPatrimonioComponent } from './modal/editar-patrimonio/editar-patrimonio.component';
 import { AdicionarPatrimonioComponent } from './modal/adicionar-patrimonio/adicionar-patrimonio.component';
 import { NovaMovimentacaoComponent } from './modal/nova-movimentacao/nova-movimentacao.component';
+import { DashboardChartComponent } from './dashboard-chart/dashboard-chart.component';
+import { DashboardGraphsComponent } from './dashboard-graphs/dashboard-graphs.component';
 
 const routes: Routes = [
   {
@@ -23,6 +25,8 @@ const routes: Routes = [
 @NgModule({
   declarations: [
     DashboardComponent,
+    DashboardChartComponent,
+    DashboardGraphsComponent,
     PeriodoModalComponent,
     ReceitaMesComponent,
     DespesaMesComponent,

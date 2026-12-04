@@ -108,3 +108,9 @@ export interface Page<T> {
   };
   empty: boolean;
 }
+
+export interface ReceitaMensalDTO {
+  mes?: string | number;
+  quantidadeRegistros?: number;
+  totalReceitas?: number | string;
+}

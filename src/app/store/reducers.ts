@@ -17,6 +17,8 @@ export const initialState: AppState = {
     historicoPatrimonio: [],
     patrimonioTotalPorMes: 0,
     categorias: [],
+    mediaAnualDeReceitas: 0,
+    receitasMensais: [],
   },
 };
 
@@ -119,7 +121,9 @@ export function appReducer(state = initialState, action: Action): AppState {
     }
     case AppActions.buscarTotalPatrimoniosPorMesSuccess.type: {
       const { patrimonios } = (
-        action as ReturnType<typeof AppActions.buscarTotalPatrimoniosPorMesSuccess>
+        action as ReturnType<
+          typeof AppActions.buscarTotalPatrimoniosPorMesSuccess
+        >
       ).payload;
       return {
         ...state,
@@ -165,6 +169,28 @@ export function appReducer(state = initialState, action: Action): AppState {
       return {
         ...state,
         app: { ...state.app, categorias },
+      };
+    }
+
+    case AppActions.buscarMediaAnualDeReceitasSuccess.type: {
+      const { media } = (
+        action as ReturnType<
+          typeof AppActions.buscarMediaAnualDeReceitasSuccess
+        >
+      ).payload;
+      return {
+        ...state,
+        app: { ...state.app, mediaAnualDeReceitas: media },
+      };
+    }
+
+    case AppActions.buscarReceitasMensaisSuccess.type: {
+      const { receitasMensais } = (
+        action as ReturnType<typeof AppActions.buscarReceitasMensaisSuccess>
+      ).payload;
+      return {
+        ...state,
+        app: { ...state.app, receitasMensais },
       };
     }
     default:

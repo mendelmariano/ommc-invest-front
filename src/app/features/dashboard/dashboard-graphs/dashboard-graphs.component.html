@@ -1,0 +1,55 @@
+<div class="charts-grid">
+  <app-dashboard-chart
+    ariaLabel="Comparativo de receitas e despesas"
+    title="Receitas x Despesas"
+    subtitle="Comparativo do período selecionado"
+    variant="compare"
+    [data]="receitasDespesasChartData"
+    [options]="receitasDespesasChartOptions"
+    [type]="receitasDespesasChartType"
+    [legends]="[
+      { label: 'Receitas', variant: 'income' },
+      { label: 'Despesas', variant: 'expense' },
+    ]"
+  ></app-dashboard-chart>
+
+  <app-dashboard-chart
+    ariaLabel="Evolução do patrimônio por mês"
+    title="Patrimônio por mês"
+    subtitle="Histórico recente do patrimônio"
+    variant="patrimony"
+    [data]="patrimonioMensalChartData"
+    [options]="patrimonioMensalChartOptions"
+    [type]="patrimonioMensalChartType"
+    [legends]="[{ label: 'Evolução', variant: 'patrimony' }]"
+  ></app-dashboard-chart>
+
+  <app-dashboard-chart
+    ariaLabel="Despesas por categoria"
+    title="Despesas por categoria"
+    subtitle="Total gasto em cada categoria"
+    [data]="despesasPorCategoriaChartData"
+    [options]="despesasPorCategoriaChartOptions"
+    [type]="despesasPorCategoriaChartType"
+  ></app-dashboard-chart>
+
+  <app-dashboard-chart
+    ariaLabel="Receitas por categoria"
+    title="Receitas por categoria"
+    subtitle="Total receita em cada categoria"
+    [data]="receitasPorCategoriaChartData"
+    [options]="receitasPorCategoriaChartOptions"
+    [type]="receitasPorCategoriaChartType"
+  ></app-dashboard-chart>
+
+  <app-dashboard-chart
+    ariaLabel="Receitas Mensais"
+    title="Receitas Mensais"
+    subtitle="Histórico recente das receitas"
+    variant="income"
+    [data]="receitaMensalChartData"
+    [options]="receitaMensalChartOptions"
+    [type]="receitaMensalChartType"
+    [legends]="[{ label: 'Evolução', variant: 'income' }]"
+  ></app-dashboard-chart>
+</div>
