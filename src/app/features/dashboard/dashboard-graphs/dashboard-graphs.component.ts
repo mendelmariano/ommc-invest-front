@@ -10,11 +10,16 @@ import {
 import { Store } from '@ngrx/store';
 import { combineLatest, map } from 'rxjs';
 
-import { MovementDTO } from 'src/app/core/models/api.models';
+import {
+  MovementDTO,
+  PatrimonyDTO,
+  PATRIMONY_STATUS_ATIVO,
+} from 'src/app/core/models/api.models';
 import {
   selectAppCategorias,
   selectAppDespesas,
   selectAppHistoricoPatrimonio,
+  selectAppPatrimonios,
   selectAppReceitas,
   selectAppReceitasMensais,
 } from 'src/app/store';
@@ -49,12 +54,17 @@ export class DashboardGraphsComponent implements OnInit {
     this.criarDadosPorCategoria([]);
   receitasPorCategoriaChartData: ChartData<'doughnut'> =
     this.criarDadosPorCategoria([]);
+  patrimonioPorCategoriaChartData: ChartData<'pie'> =
+    this.criarDadosPatrimonioPorCategoria([]);
   readonly receitasPorCategoriaChartType = 'doughnut' as const;
   readonly despesasPorCategoriaChartType = 'doughnut' as const;
+  readonly patrimonioPorCategoriaChartType = 'pie' as const;
   readonly receitasPorCategoriaChartOptions =
     this.criarOpcoesGraficoCategoria();
   readonly despesasPorCategoriaChartOptions =
     this.criarOpcoesGraficoCategoria();
+  readonly patrimonioPorCategoriaChartOptions =
+    this.criarOpcoesGraficoPatrimonio();
   readonly receitasDespesasChartOptions: ChartConfiguration<'bar'>['options'] =
     {
       responsive: true,
@@ -249,9 +259,10 @@ export class DashboardGraphsComponent implements OnInit {
       this.store.select(selectAppDespesas),
       this.store.select(selectAppReceitas),
       this.store.select(selectAppCategorias),
+      this.store.select(selectAppPatrimonios),
     ])
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([despesas, receitas, categorias]) => {
+      .subscribe(([despesas, receitas, categorias, patrimonios]) => {
         this.categoriasMap.clear();
         categorias.forEach((categoria) => {
           this.categoriasMap.set(categoria.id, categoria.name);
@@ -267,6 +278,8 @@ export class DashboardGraphsComponent implements OnInit {
           this.criarDadosPorCategoria(despesasAtuais);
         this.receitasPorCategoriaChartData =
           this.criarDadosPorCategoria(receitasAtuais);
+        this.patrimonioPorCategoriaChartData =
+          this.criarDadosPatrimonioPorCategoria(patrimonios ?? []);
       });
 
     this.store
@@ -333,6 +346,24 @@ export class DashboardGraphsComponent implements OnInit {
         },
       },
     } as ChartConfiguration['options'];
+  }
+
+  private criarOpcoesGraficoPatrimonio(): ChartConfiguration['options'] {
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+        },
+        tooltip: {
+          callbacks: {
+            label: (context) =>
+              `${context.label}: ${this.formatarMoeda(Number(context.parsed))}`,
+          },
+        },
+      },
+    };
   }
 
   private criarDadosReceitasDespesas(
@@ -528,6 +559,38 @@ export class DashboardGraphsComponent implements OnInit {
       const totalAtual = categorias.get(movimentacao.categoryId) ?? 0;
       categorias.set(movimentacao.categoryId, totalAtual + movimentacao.price);
     });
+
+    const valores = Array.from(categorias.values());
+    return {
+      labels: Array.from(categorias.keys()).map(
+        (id) => this.categoriasMap.get(id) ?? `Categoria ${id}`,
+      ),
+      datasets: [
+        {
+          data: valores,
+          backgroundColor: valores.map((_, index) => this.obterCor(index)),
+          hoverBackgroundColor: valores.map((_, index) => this.obterCor(index)),
+          borderColor: '#fff',
+          borderWidth: 2,
+        },
+      ],
+    };
+  }
+
+  private criarDadosPatrimonioPorCategoria(
+    patrimonios: PatrimonyDTO[],
+  ): ChartData<'pie'> {
+    const categorias = new Map<number, number>();
+    patrimonios
+      .filter(
+        (patrimonio) =>
+          patrimonio.status === PATRIMONY_STATUS_ATIVO ||
+          patrimonio.status == null,
+      )
+      .forEach((patrimonio) => {
+        const totalAtual = categorias.get(patrimonio.categoryId) ?? 0;
+        categorias.set(patrimonio.categoryId, totalAtual + patrimonio.price);
+      });
 
     const valores = Array.from(categorias.values());
     return {

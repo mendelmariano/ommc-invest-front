@@ -1,11 +1,18 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { Observable, take } from 'rxjs';
-import { MovementDTO } from 'src/app/core/models/api.models';
+import { BehaviorSubject, combineLatest, map, Observable, take } from 'rxjs';
+import {
+  MOVEMENT_TYPE_RECEITA_ID,
+  MovementDTO,
+} from 'src/app/core/models/api.models';
 import { MovementService } from 'src/app/core/services/movement.service';
 import * as AppActions from 'src/app/store/actions';
-import { selectAppDateRange, selectAppReceitas } from '../../../store/selectors';
+import {
+  selectAppCategorias,
+  selectAppDateRange,
+  selectAppReceitas,
+} from '../../../store/selectors';
 import {
   NovaMovimentacaoComponent,
   NovaMovimentacaoDialogData,
@@ -21,9 +28,32 @@ export class ReceitaMesComponent {
   @Output() readonly closed = new EventEmitter<void>();
   displayedColumns: string[] = ['name', 'price', 'acoes'];
 
+  categoriaSelecionada: number | null = null;
+  categorias$ = this.store.select(selectAppCategorias).pipe(
+    map((categorias) =>
+      categorias.filter(
+        (categoria) => categoria.typeId === MOVEMENT_TYPE_RECEITA_ID,
+      ),
+    ),
+  );
+  private readonly categoriaFiltro$ = new BehaviorSubject<number | null>(null);
   dateRange$: Observable<{ start: Date | null; end: Date | null }> =
     this.store.select(selectAppDateRange);
-  receitas$: Observable<MovementDTO[]> = this.store.select(selectAppReceitas);
+  receitas$: Observable<MovementDTO[]> = combineLatest([
+    this.store.select(selectAppReceitas),
+    this.categoriaFiltro$,
+  ]).pipe(
+    map(([receitas, categoriaId]) =>
+      categoriaId === null
+        ? receitas
+        : receitas.filter((receita) => receita.categoryId === categoriaId),
+    ),
+  );
+  totalReceitas$: Observable<number> = this.receitas$.pipe(
+    map((receitas) =>
+      receitas.reduce((total, receita) => total + receita.price, 0),
+    ),
+  );
 
   constructor(
     private readonly store: Store,
@@ -33,6 +63,11 @@ export class ReceitaMesComponent {
 
   fechar(): void {
     this.closed.emit();
+  }
+
+  filtrarPorCategoria(categoriaId: number | null): void {
+    this.categoriaSelecionada = categoriaId;
+    this.categoriaFiltro$.next(categoriaId);
   }
 
   editar(receita: MovementDTO): void {

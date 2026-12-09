@@ -32,6 +32,35 @@
   min-height: 48px;
 }
 
+.categoria-filtro-linha {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.categoria-filtro {
+  width: min(100%, 280px);
+}
+
+.categoria-filtro-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: max-content;
+  padding: 8px 12px;
+  margin-top: 4px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 12px;
+
+  strong {
+    color: #667eea;
+    font-size: 15px;
+  }
+}
+
 .acoes-cell {
   white-space: nowrap;
   text-align: right;

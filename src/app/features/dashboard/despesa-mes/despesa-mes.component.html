@@ -13,7 +13,35 @@
   </div>
 
   <mat-card-content class="despesa-mes-body">
-    <!-- Conteúdo: ex. `dateRange$ | async` para filtrar despesas pelo intervalo do store -->
+    <div class="categoria-filtro-linha">
+      <mat-form-field appearance="outline" class="categoria-filtro">
+        <mat-label>Categoria</mat-label>
+        <mat-select
+          [ngModel]="categoriaSelecionada"
+          (ngModelChange)="filtrarPorCategoria($event)"
+        >
+          <mat-option [value]="null">Todas as categorias</mat-option>
+          <mat-option
+            *ngFor="let categoria of categorias$ | async"
+            [value]="categoria.id"
+          >
+            {{ categoria.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="categoria-filtro-total" role="status" aria-live="polite">
+        <span>Total filtrado</span>
+        <strong>
+          {{
+            totalDespesas$
+              | async
+              | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR'
+          }}
+        </strong>
+      </div>
+    </div>
+
     <div *ngIf="despesas$ | async as despesas">
 
       <table mat-table [dataSource]="despesas" class="mat-elevation-z2">

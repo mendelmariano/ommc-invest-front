@@ -1,11 +1,18 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { Observable, take } from 'rxjs';
-import { MovementDTO } from 'src/app/core/models/api.models';
+import { BehaviorSubject, combineLatest, map, Observable, take } from 'rxjs';
+import {
+  MOVEMENT_TYPE_DESPESA_ID,
+  MovementDTO,
+} from 'src/app/core/models/api.models';
 import { MovementService } from 'src/app/core/services/movement.service';
 import * as AppActions from 'src/app/store/actions';
-import { selectAppDateRange, selectAppDespesas } from '../../../store/selectors';
+import {
+  selectAppCategorias,
+  selectAppDateRange,
+  selectAppDespesas,
+} from '../../../store/selectors';
 import {
   NovaMovimentacaoComponent,
   NovaMovimentacaoDialogData,
@@ -21,8 +28,31 @@ export class DespesaMesComponent {
   @Output() readonly closed = new EventEmitter<void>();
   displayedColumns: string[] = ['name', 'price', 'acoes'];
 
+  categoriaSelecionada: number | null = null;
+  categorias$ = this.store.select(selectAppCategorias).pipe(
+    map((categorias) =>
+      categorias.filter(
+        (categoria) => categoria.typeId === MOVEMENT_TYPE_DESPESA_ID,
+      ),
+    ),
+  );
+  private readonly categoriaFiltro$ = new BehaviorSubject<number | null>(null);
   dateRange$ = this.store.select(selectAppDateRange);
-  despesas$: Observable<MovementDTO[]> = this.store.select(selectAppDespesas);
+  despesas$: Observable<MovementDTO[]> = combineLatest([
+    this.store.select(selectAppDespesas),
+    this.categoriaFiltro$,
+  ]).pipe(
+    map(([despesas, categoriaId]) =>
+      categoriaId === null
+        ? despesas
+        : despesas.filter((despesa) => despesa.categoryId === categoriaId),
+    ),
+  );
+  totalDespesas$: Observable<number> = this.despesas$.pipe(
+    map((despesas) =>
+      despesas.reduce((total, despesa) => total + despesa.price, 0),
+    ),
+  );
 
   constructor(
     private readonly store: Store,
@@ -32,6 +62,11 @@ export class DespesaMesComponent {
 
   fechar(): void {
     this.closed.emit();
+  }
+
+  filtrarPorCategoria(categoriaId: number | null): void {
+    this.categoriaSelecionada = categoriaId;
+    this.categoriaFiltro$.next(categoriaId);
   }
 
   editar(despesa: MovementDTO): void {

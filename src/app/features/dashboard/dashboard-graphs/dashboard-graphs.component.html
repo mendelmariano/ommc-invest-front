@@ -25,6 +25,15 @@
   ></app-dashboard-chart>
 
   <app-dashboard-chart
+    ariaLabel="Patrimônio por categoria"
+    title="Patrimônio por categoria"
+    subtitle="Valor dos patrimônios ativos em cada categoria"
+    [data]="patrimonioPorCategoriaChartData"
+    [options]="patrimonioPorCategoriaChartOptions"
+    [type]="patrimonioPorCategoriaChartType"
+  ></app-dashboard-chart>
+
+  <app-dashboard-chart
     ariaLabel="Despesas por categoria"
     title="Despesas por categoria"
     subtitle="Total gasto em cada categoria"

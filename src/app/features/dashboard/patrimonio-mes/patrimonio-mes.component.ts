@@ -1,15 +1,20 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 import {
+  CategoryDTO,
+  PATRIMONY_TYPE_ID,
   PATRIMONY_STATUS_RESGATADO,
   PatrimonyDTO,
 } from 'src/app/core/models/api.models';
 import { PatrimonyService } from 'src/app/core/services/patrimony.service';
 import { AuthService } from 'src/app/features/auth/services/auth.service';
 import * as AppActions from 'src/app/store/actions';
-import { selectAppPatrimonios } from '../../../store/selectors';
+import {
+  selectAppCategorias,
+  selectAppPatrimonios,
+} from '../../../store/selectors';
 import {
   EditarPatrimonioComponent,
   EditarPatrimonioDialogData,
@@ -27,8 +32,35 @@ export class PatrimonioMesComponent {
   displayedColumns: string[] = ['name', 'price', 'status', 'acoes'];
 
   readonly statusResgatado = PATRIMONY_STATUS_RESGATADO;
+  categoriaSelecionada: number | null = null;
+  categorias$: Observable<CategoryDTO[]> = this.store
+    .select(selectAppCategorias)
+    .pipe(
+      map((categorias) =>
+        categorias.filter(
+          (categoria) => categoria.typeId === PATRIMONY_TYPE_ID,
+        ),
+      ),
+    );
+  private readonly categoriaFiltro$ = new BehaviorSubject<number | null>(null);
 
-  patrimonios$: Observable<PatrimonyDTO[]> = this.store.select(selectAppPatrimonios);
+  patrimonios$: Observable<PatrimonyDTO[]> = combineLatest([
+    this.store.select(selectAppPatrimonios),
+    this.categoriaFiltro$,
+  ]).pipe(
+    map(([patrimonios, categoriaId]) =>
+      categoriaId === null
+        ? patrimonios
+        : patrimonios.filter(
+            (patrimonio) => patrimonio.categoryId === categoriaId,
+          ),
+    ),
+  );
+  totalPatrimonios$: Observable<number> = this.patrimonios$.pipe(
+    map((patrimonios) =>
+      patrimonios.reduce((total, patrimonio) => total + patrimonio.price, 0),
+    ),
+  );
 
   constructor(
     private readonly store: Store,
@@ -39,6 +71,11 @@ export class PatrimonioMesComponent {
 
   fechar(): void {
     this.closed.emit();
+  }
+
+  filtrarPorCategoria(categoriaId: number | null): void {
+    this.categoriaSelecionada = categoriaId;
+    this.categoriaFiltro$.next(categoriaId);
   }
 
   adicionar(): void {
